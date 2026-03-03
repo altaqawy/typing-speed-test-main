@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/png" sizes="32x32" href="./assets/images/favicon-32x32.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Frontend Mentor | Typing Speed Test</title>
+</head>
+<body>
+  <main class="app" aria-live="polite">
+    <header class="app-header">
+      <div class="brand">
+        <img src="./assets/images/logo-small.svg" alt="" aria-hidden="true">
+        <div>
+          <h1>Typing Speed Test</h1>
+          <p>Type as fast as you can in 60 seconds</p>
+        </div>
+      </div>
+
+      <p class="personal-best">
+        <img src="./assets/images/icon-personal-best.svg" alt="" aria-hidden="true">
+        <span id="personalBestValue">Personal best: -- WPM</span>
+      </p>
+    </header>
+
+    <section class="top-panel" aria-label="Test controls and stats">
+      <div class="stats-row">
+        <p class="stat-item">WPM: <strong id="wpmValue">0</strong></p>
+        <p class="stat-item">Accuracy: <strong id="accuracyValue">100%</strong></p>
+        <p class="stat-item">Time: <strong id="timeValue">0:60</strong></p>
+      </div>
+
+      <div class="controls-row desktop-controls" aria-label="Desktop controls">
+        <div class="control-group">
+          <span class="group-label">Difficulty:</span>
+          <div class="pill-group" role="group" aria-label="Difficulty selector">
+            <button type="button" class="pill-btn" data-difficulty="easy">Easy</button>
+            <button type="button" class="pill-btn" data-difficulty="medium">Medium</button>
+            <button type="button" class="pill-btn" data-difficulty="hard">Hard</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <span class="group-label">Mode:</span>
+          <div class="pill-group" role="group" aria-label="Mode selector">
+            <button type="button" class="pill-btn" data-mode="timed">Timed (60s)</button>
+            <button type="button" class="pill-btn" data-mode="passage">Passage</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="controls-row mobile-controls" aria-label="Mobile controls">
+        <div class="dropdown" data-dropdown="difficulty">
+          <button type="button" class="dropdown-trigger" data-trigger="difficulty" aria-haspopup="true" aria-expanded="false">
+            <span id="difficultyValue">Hard</span>
+            <img src="./assets/images/icon-down-arrow.svg" alt="" aria-hidden="true">
+          </button>
+          <div class="dropdown-menu" id="difficultyMenu" role="menu" aria-label="Difficulty options">
+            <button type="button" class="dropdown-option" data-difficulty="easy" role="menuitemradio" aria-checked="false">
+              <span class="dot" aria-hidden="true"></span>
+              Easy
+            </button>
+            <button type="button" class="dropdown-option" data-difficulty="medium" role="menuitemradio" aria-checked="false">
+              <span class="dot" aria-hidden="true"></span>
+              Medium
+            </button>
+            <button type="button" class="dropdown-option" data-difficulty="hard" role="menuitemradio" aria-checked="true">
+              <span class="dot" aria-hidden="true"></span>
+              Hard
+            </button>
+          </div>
+        </div>
+
+        <div class="dropdown" data-dropdown="mode">
+          <button type="button" class="dropdown-trigger" data-trigger="mode" aria-haspopup="true" aria-expanded="false">
+            <span id="modeValue">Timed (60s)</span>
+            <img src="./assets/images/icon-down-arrow.svg" alt="" aria-hidden="true">
+          </button>
+          <div class="dropdown-menu" id="modeMenu" role="menu" aria-label="Mode options">
+            <button type="button" class="dropdown-option" data-mode="timed" role="menuitemradio" aria-checked="true">
+              <span class="dot" aria-hidden="true"></span>
+              Timed (60s)
+            </button>
+            <button type="button" class="dropdown-option" data-mode="passage" role="menuitemradio" aria-checked="false">
+              <span class="dot" aria-hidden="true"></span>
+              Passage
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testView" class="test-view" aria-label="Typing test area">
+      <div id="passageShell" class="passage-shell is-blurred" tabindex="0" role="button" aria-label="Click and type the passage">
+        <p id="passageText" class="passage-text"></p>
+
+        <div id="startOverlay" class="start-overlay">
+          <button id="startBtn" class="btn btn-primary" type="button">Start Typing Test</button>
+          <p>Or click the text and start typing</p>
+        </div>
+      </div>
+
+      <button id="restartBtn" class="btn btn-dark" type="button" aria-label="Restart test">
+        <span>Restart Test</span>
+        <img src="./assets/images/icon-restart.svg" alt="" aria-hidden="true">
+      </button>
+
+      <label class="sr-only" for="typingInput">Typing input</label>
+      <textarea id="typingInput" class="typing-input" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
+    </section>
+
+    <section id="resultsView" class="results-view is-hidden" aria-label="Results">
+      <img id="resultIcon" class="result-icon" src="./assets/images/icon-completed.svg" alt="" aria-hidden="true">
+      <h2 id="resultTitle">Test Complete!</h2>
+      <p id="resultSubtitle">Solid run. Keep pushing to beat your high score.</p>
+
+      <div class="result-stats">
+        <article class="result-card">
+          <h3>WPM:</h3>
+          <p id="resultWpm">0</p>
+        </article>
+
+        <article class="result-card">
+          <h3>Accuracy:</h3>
+          <p id="resultAccuracy">100%</p>
+        </article>
+
+        <article class="result-card">
+          <h3>Characters</h3>
+          <p id="resultChars" class="result-chars"><span id="resultCharsCorrect">0</span>/<span id="resultCharsIncorrect">0</span></p>
+        </article>
+      </div>
+
+      <button id="goAgainBtn" class="btn btn-light" type="button">
+        <span id="goAgainText">Go Again</span>
+        <img src="./assets/images/icon-restart.svg" alt="" aria-hidden="true">
+      </button>
+
+      <img class="decor-star star-left" src="./assets/images/pattern-star-1.svg" alt="" aria-hidden="true">
+      <img class="decor-star star-right" src="./assets/images/pattern-star-2.svg" alt="" aria-hidden="true">
+    </section>
+  </main>
+
+  <div id="confettiLayer" class="confetti-layer" aria-hidden="true"></div>
+
+  <script src="./script.js" defer></script>
+</body>
+</html>
